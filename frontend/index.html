@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Women Safety Alert System</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <audio id="sirenSound" src="siren.mp3"></audio>
+
+    <div class="container">
+
+        <header>
+
+            <h1>Women Safety Alert System</h1>
+
+            <p>Your Safety Our Priority</p>
+
+            <div class="clock" id="clock"></div>
+
+        </header>
+
+
+        <section class="status-card">
+
+            <h2 id="statusText">
+                STATUS : SAFE
+            </h2>
+
+        </section>
+
+
+        <section class="sos-section">
+
+            <button id="sosBtn">
+                SOS
+            </button>
+
+            <p class="sos-text">
+                Press Only During Emergency
+            </p>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>
+                <i class="fa-solid fa-location-dot"></i>
+                Live Location
+            </h2>
+
+            <p id="locationText">
+                Detecting Location...
+            </p>
+
+            <a id="mapLink"
+            target="_blank">
+
+                Open Live Location
+
+            </a>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2>
+                Live Map
+            </h2>
+
+            <iframe
+                id="mapFrame"
+                width="100%"
+                height="300"
+                style="border-radius:15px;border:none;"
+                loading="lazy">
+            </iframe>
+
+        </section>
+        
+        <section class="card">
+
+            <h2>
+                <i class="fa-solid fa-phone"></i>
+                Emergency Contacts
+            </h2>
+
+            <input type="text"
+            id="contactName"
+            placeholder="Enter Name">
+
+            <input type="text"
+            id="contactNumber"
+            placeholder="Enter Phone Number">
+
+            <button class="save-btn"
+            onclick="saveContact()">
+
+                Save Contact
+
+            </button>
+
+            <ul id="contactList"></ul>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature-card"
+            onclick="fakeCall()">
+
+                <i class="fa-solid fa-phone-volume"></i>
+
+                <h3>Fake Call</h3>
+
+            </div>
+
+
+            <div class="feature-card"
+            onclick="findPolice()">
+
+                <i class="fa-solid fa-building-shield"></i>
+
+                <h3>Nearby Police</h3>
+
+            </div>
+
+
+            <div class="feature-card"
+            onclick="showTips()">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <h3>Safety Tips</h3>
+
+            </div>
+
+        </section>
+
+
+        <section class="card"
+        id="tipsSection">
+
+            <h2>Safety Tips</h2>
+
+            <ul>
+
+                <li>Share live location with trusted people.</li>
+
+                <li>Avoid isolated places at night.</li>
+
+                <li>Keep emergency contacts updated.</li>
+
+                <li>Stay alert while travelling.</li>
+
+                <li>Call 112 during emergencies.</li>
+
+            </ul>
+
+        </section>
+
+    </div>
+
+
+    <div id="customAlert"
+    class="custom-alert">
+
+        <div class="alert-box">
+
+            <h2 id="alertTitle">
+                Emergency Alert
+            </h2>
+
+            <p id="alertMessage"></p>
+
+            <button onclick="closeAlert()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
